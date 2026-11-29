@@ -5,7 +5,7 @@
 public class RunaImanCodicia : Runa
 {
     /// <summary>Precio en la tienda.</summary>
-    public const int PrecioBase = 700;
+    public const int PrecioBase = 70;
 
     /// <summary>Distancia a la que atrae las monedas.</summary>
     public const float RadioIman = 4f;

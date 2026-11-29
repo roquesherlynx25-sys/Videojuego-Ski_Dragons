@@ -24,6 +24,7 @@ public class ArticuloRuna : ArticuloTienda
         return jugador.Inventario.TieneRuna(clave);
     }
 
+    /// <summary>Efecto de la compra de este artículo.</summary>
     protected override void Aplicar(EstadoJugador jugador)
     {
         jugador.Inventario.AgregarRuna(clave);

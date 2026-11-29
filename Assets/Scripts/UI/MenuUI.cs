@@ -72,9 +72,12 @@ public class MenuUI : MonoBehaviour
     }
 
     // ---------- Modos (un método por botón) ----------
+    /// <summary>Botón: elige el modo Infinito.</summary>
     public void ElegirModoInfinito() { ElegirModo(TipoModo.Infinito); }
+    /// <summary>Botón: elige el modo Niveles.</summary>
     public void ElegirModoNiveles() { ElegirModo(TipoModo.Niveles); }
 
+    /// <summary>Botón: elige el modo Biomas y abre el panel de biomas.</summary>
     public void ElegirModoBiomas()
     {
         ElegirModo(TipoModo.Biomas);
@@ -116,19 +119,21 @@ public class MenuUI : MonoBehaviour
     }
 
     // ---------- Personajes ----------
+    /// <summary>Botón: elige al Jinete.</summary>
     public void ElegirJinete()
     {
         personajeElegido = new Jinete(SesionJuego.NombreUsuario);
         MostrarPersonaje("Sin habilidad.");
     }
 
+    /// <summary>Botón: elige al Dragón Andary (si ya se compró).</summary>
     public void ElegirAndary()
     {
         EstadoJugador jugador = SesionJuego.Jugador;
 
         if (!jugador.Inventario.TienePersonaje(Inventario.NombreAndary))
         {
-            textoDescripcion.text = "El Dragón Andary cuesta 350 monedas. Cómpralo en la Tienda.";
+            textoDescripcion.text = "El Dragón Andary cuesta " + Tienda.PrecioAndary + " monedas. Cómpralo en la Tienda.";
             return;
         }
 
@@ -137,13 +142,14 @@ public class MenuUI : MonoBehaviour
         MostrarPersonaje("Habilidad Tiempo (nivel " + nivel + "): reduce el tiempo a la mitad con la tecla E.");
     }
 
+    /// <summary>Botón: elige al Dragón Gorgón (si ya se compró).</summary>
     public void ElegirGorgon()
     {
         EstadoJugador jugador = SesionJuego.Jugador;
 
         if (!jugador.Inventario.TienePersonaje(Inventario.NombreGorgon))
         {
-            textoDescripcion.text = "El Dragón Gorgón cuesta 800 monedas. Cómpralo en la Tienda.";
+            textoDescripcion.text = "El Dragón Gorgón cuesta " + Tienda.PrecioGorgon + " monedas. Cómpralo en la Tienda.";
             return;
         }
 
@@ -159,14 +165,27 @@ public class MenuUI : MonoBehaviour
     }
 
     // ---------- Tienda y equipables ----------
+    /// <summary>Botón: abre la tienda.</summary>
     public void AbrirTienda() { tienda.Mostrar(); }
+    /// <summary>Botón: abre el panel de equipables.</summary>
     public void AbrirEquipables() { equipables.Mostrar(); }
+    /// <summary>Botón: cierra el panel de equipables.</summary>
     public void CerrarEquipables() { equipables.Ocultar(); }
 
     // ---------- Iniciar y salir ----------
+    /// <summary>Botón: inicia la partida con el modo y el personaje elegidos.</summary>
     public void Iniciar()
     {
         if (personajeElegido == null) ElegirJinete();
+
+        // Si se reinició el progreso, el bioma elegido pudo quedar bloqueado.
+        if (SesionJuego.ModoSeleccionado == TipoModo.Biomas &&
+            !SesionJuego.Jugador.Inventario.TieneBioma(SesionJuego.BiomaSeleccionado.Tipo))
+        {
+            textoDescripcion.text = "Ese bioma está bloqueado. Elige otro o desbloquéalo.";
+            biomas.Mostrar();
+            return;
+        }
 
         SesionJuego.Jugador.PersonajeSeleccionado = personajeElegido;
         SceneManager.LoadScene(nombreEscenaJuego);

@@ -1,0 +1,41 @@
+OK     Andary empieza en nivel 1
+OK     Recarga nivel 1 = 1.5 s
+OK     Recarga nivel 5 = 0.85 s (la habilidad aplica mínimo 1 s)
+OK     Activar() deja la habilidad activa
+OK     No se puede activar dos veces seguidas
+OK     RecargaTotal nunca baja de 1 s
+OK     El Jinete no tiene habilidad
+OK     El Jinete muere con un golpe
+OK     Sin monedas no compra
+OK     Precios: Andary 35, Gorgón 80, Ángel 20
+OK     Comprar Andary
+OK     La compra descuenta monedas
+OK     No se compra dos veces el mismo personaje
+OK     Precio de mejora por nivel: 25, 60, 130, 250
+OK     Hay 9 biomas
+OK     Precios: Sabana 0, Montañas 25, Grutas 50
+OK     Marino cuesta 5000
+OK     Volcanes hereda de Montañas
+OK     Sin monedas no desbloquea
+OK     Con monedas desbloquea y descuenta
+OK     ModoBiomas tiene enemigos
+OK     Los 7 niveles se completan en orden y el modo termina
+OK     Con 2 fragmentos: pregunta, no revive directo
+OK     Con 3 fragmentos revive y se gastan
+OK     Solo los dragones queman la oveja
+OK     Oveja con dragón: recompensa completa
+OK     Oveja con Jinete (bomba de monedas): la mitad
+OK     Bomba de monedas: mínimo 1
+OK     Runa x2: cada moneda vale el doble
+OK     Sin la runa vuelve a valer lo normal
+OK     Precios de runas: 45, 70 y 60
+OK     El Grifo roba 15 monedas
+OK     El Grifo solo roba lo que hay
+OK     Con la Runa de Codicia roba la mitad (8)
+OK     El inventario sobrevive a Serializar/Deserializar (guardar y cargar)
+OK     Login correcto
+OK     Clave incorrecta
+OK     Campos vacíos
+OK     Permanencia = salida − entrada
+
+Resultado: 39 de 39 pruebas correctas.

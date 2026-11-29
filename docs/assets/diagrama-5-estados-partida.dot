@@ -1,0 +1,11 @@
+digraph G { rankdir=LR; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#FFFFFF"]; edge [fontname="DejaVu Sans",fontsize=10]; nodesep=0.35; ranksep=0.5; 
+Jugando [fillcolor="#D5F5E3"]; Pregunta [fillcolor="#FCF3CF"]; GameOver [label="GameOver",fillcolor="#F5B7B1"]; Victoria [fillcolor="#AED6F1"];
+start [shape=circle,label="",width=0.2,fillcolor="#000000"]; start -> Jugando [label="PrepararPartida()"];
+Jugando -> Jugando [label="choque con 3 fragmentos\n(revive con protección 2 s)"];
+Jugando -> Pregunta [label="choque con 2 fragmentos"];
+Pregunta -> Jugando [label="respuesta correcta\n(revive)"];
+Pregunta -> GameOver [label="respuesta incorrecta"];
+Jugando -> GameOver [label="choque o sale de pantalla\nsin Ángel"];
+Jugando -> Victoria [label="completa Galaxia\n(modo Niveles)"];
+GameOver -> Jugando [label="tecla R"]; Victoria -> Jugando [label="tecla R"];
+ }

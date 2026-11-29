@@ -3,7 +3,7 @@ public class Tundra : Bioma
 {
     public override TipoBioma Tipo => TipoBioma.Tundra;
     public override string Nombre => "Tundra";
-    public override int PrecioDesbloqueo => 12500;
+    public override int PrecioDesbloqueo => 1250;
     public override ColorRgb ColorFondo => new ColorRgb(0.60f, 0.75f, 0.85f);
     public override float MultiplicadorVelocidad => 1.65f;
     public override float FactorVelocidadEnemigo => 2.2f;

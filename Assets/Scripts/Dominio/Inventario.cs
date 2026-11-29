@@ -9,13 +9,23 @@ using System.Collections.Generic;
 /// </summary>
 public class Inventario
 {
+    /// <summary>Clave del Jinete (siempre disponible).</summary>
     public const string NombreJinete = "Jinete";
+    /// <summary>Clave del Dragón Andary.</summary>
     public const string NombreAndary = "Andary";
+    /// <summary>Clave del Dragón Gorgón.</summary>
     public const string NombreGorgon = "Gorgon";
+    /// <summary>Clave del nivel de la habilidad Tiempo.</summary>
     public const string ClaveTiempo = "Tiempo";
+    /// <summary>Clave del nivel de la habilidad Dureza.</summary>
     public const string ClaveDureza = "Dureza";
+    /// <summary>Clave de la Runa de Escudo.</summary>
     public const string NombreRunaEscudo = "RunaEscudo";
+    /// <summary>Clave de la Runa de Imán / Codicia.</summary>
     public const string NombreRunaImanCodicia = "RunaImanCodicia";
+    /// <summary>Clave de la Runa x2 (duplicar monedas).</summary>
+    public const string NombreRunaDuplicar = "RunaDuplicarMonedas";
+    /// <summary>Clave del Ángel de reserva (equipado o no).</summary>
     public const string NombreAngel = "Angel";
 
     /// <summary>Máximo de Ángeles de reserva que se pueden tener.</summary>
@@ -31,16 +41,20 @@ public class Inventario
     public int AngelesConsumibles { get; private set; }
 
     // ---------- Personajes ----------
+    /// <summary>True si el jugador ya tiene ese personaje.</summary>
     public bool TienePersonaje(string nombre) { return personajes.Contains(nombre); }
 
+    /// <summary>Agrega un personaje comprado al inventario.</summary>
     public void AgregarPersonaje(string nombre)
     {
         if (!string.IsNullOrWhiteSpace(nombre)) personajes.Add(nombre);
     }
 
     // ---------- Biomas ----------
+    /// <summary>True si el bioma ya está desbloqueado.</summary>
     public bool TieneBioma(TipoBioma tipo) { return biomas.Contains(tipo.ToString()); }
 
+    /// <summary>Marca un bioma como desbloqueado.</summary>
     public void DesbloquearBioma(TipoBioma tipo) { biomas.Add(tipo.ToString()); }
 
     // ---------- Habilidades ----------
@@ -62,6 +76,7 @@ public class Inventario
     }
 
     // ---------- Ángeles ----------
+    /// <summary>Suma un Ángel de reserva (hasta el máximo).</summary>
     public void AgregarAngel()
     {
         if (AngelesConsumibles < MaximoAngeles) AngelesConsumibles++;
@@ -77,16 +92,20 @@ public class Inventario
     }
 
     // ---------- Runas ----------
+    /// <summary>True si el jugador ya compró esa runa.</summary>
     public bool TieneRuna(string runa) { return runas.Contains(runa); }
 
+    /// <summary>Agrega una runa comprada al inventario.</summary>
     public void AgregarRuna(string runa)
     {
         if (!string.IsNullOrWhiteSpace(runa)) runas.Add(runa);
     }
 
     // ---------- Equipado ----------
+    /// <summary>True si el objeto está marcado como equipado.</summary>
     public bool EstaEquipada(string nombre) { return equipadas.Contains(nombre); }
 
+    /// <summary>Marca o desmarca un objeto como equipado.</summary>
     public void CambiarEquipada(string nombre, bool equipada)
     {
         if (equipada) equipadas.Add(nombre);

@@ -148,6 +148,19 @@ public class GameManager : MonoBehaviour
         Modo.RegistrarMoneda(jugador.Monedas - antes); // incluye el multiplicador
     }
 
+    /// <summary>
+    /// Una oveja explotó (quemada por un dragón o tocada por el Jinete): se
+    /// suman las monedas al jugador y al modo. Devuelve las monedas ganadas.
+    /// </summary>
+    public int ExplotarOveja(Oveja oveja, Personaje personaje)
+    {
+        if (Estado != EstadoPartida.Jugando || oveja == null) return 0;
+
+        int ganadas = oveja.Explotar(SesionJuego.Jugador, personaje);
+        Modo.RegistrarMoneda(ganadas);
+        return ganadas;
+    }
+
     /// <summary>El dragón recogió una moneda.</summary>
     public void RecogerMoneda(Moneda moneda)
     {

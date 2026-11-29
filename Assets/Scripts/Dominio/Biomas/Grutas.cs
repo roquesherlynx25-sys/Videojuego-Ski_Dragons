@@ -3,7 +3,7 @@ public class Grutas : Bioma
 {
     public override TipoBioma Tipo => TipoBioma.Grutas;
     public override string Nombre => "Grutas";
-    public override int PrecioDesbloqueo => 500;
+    public override int PrecioDesbloqueo => 50;
     public override ColorRgb ColorFondo => new ColorRgb(0.18f, 0.15f, 0.22f);
     public override float MultiplicadorVelocidad => 1.4f;
     public override float FactorVelocidadEnemigo => 1.8f;

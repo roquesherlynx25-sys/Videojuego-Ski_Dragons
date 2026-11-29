@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#FFFFFF"]; edge [fontname="DejaVu Sans",fontsize=10]; nodesep=0.35; ranksep=0.5; 
+a [label="Escribir usuario y clave",fillcolor="#D6EAF8"]; b [label="Autenticador.Validar()",shape=diamond,fillcolor="#FCF3CF"];
+c [label="Mostrar error\n(campos vacíos / incorrecto)",fillcolor="#F5B7B1"]; d [label="SessionManager.IniciarSesion()\n(hora de entrada)",fillcolor="#D5F5E3"]; e [label="Cargar MenuPrincipal",fillcolor="#D5F5E3"];
+a -> b; b -> c [label="Incorrecto / Vacío"]; c -> a; b -> d [label="Correcto"]; d -> e;
+ }

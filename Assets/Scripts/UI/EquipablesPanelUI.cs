@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Panel de objetos equipables, armado por código. Permite equipar o
-/// quitar el Ángel de reserva y las dos runas que se compraron.
+/// quitar el Ángel de reserva y las tres runas que se compraron.
 /// </summary>
 public class EquipablesPanelUI
 {
@@ -22,7 +22,7 @@ public class EquipablesPanelUI
 
         UiRuntime.CrearTexto(panel, "Titulo", "OBJETOS EQUIPABLES", 56f, new Vector2(0f, 290f),
             new Vector2(1000f, 80f), TextAlignmentOptions.Center, Color.white);
-        UiRuntime.CrearTexto(panel, "Nota", "Los dragones queman ovejas; el Jinete no. Compra más objetos en la tienda.", 26f,
+        UiRuntime.CrearTexto(panel, "Nota", "Los dragones queman ovejas; el Jinete las toca y explotan (mitad de monedas). Compra más objetos en la tienda.", 26f,
             new Vector2(0f, 220f), new Vector2(1200f, 50f), TextAlignmentOptions.Center, new Color(0.8f, 0.85f, 1f));
         textoMensaje = UiRuntime.CrearTexto(panel, "Mensaje", "", 30f, new Vector2(-150f, -300f),
             new Vector2(900f, 60f), TextAlignmentOptions.Center, new Color(1f, 0.92f, 0.4f));
@@ -54,7 +54,7 @@ public class EquipablesPanelUI
         }
 
         Inventario inv = SesionJuego.Jugador.Inventario;
-        filas = new GameObject[6];
+        filas = new GameObject[8];
 
         CrearFila(0, 130f, "Ángel de reserva (tienes " + inv.AngelesConsumibles + "): empiezas con 1/3 fragmentos",
             Inventario.NombreAngel, inv.AngelesConsumibles > 0 || inv.EstaEquipada(Inventario.NombreAngel));
@@ -62,6 +62,8 @@ public class EquipablesPanelUI
             Inventario.NombreRunaEscudo, inv.TieneRuna(Inventario.NombreRunaEscudo));
         CrearFila(2, -90f, "Runa de Imán / Codicia: atrae monedas y reduce el robo del Grifo",
             Inventario.NombreRunaImanCodicia, inv.TieneRuna(Inventario.NombreRunaImanCodicia));
+        CrearFila(3, -200f, "Runa x2: cada moneda que recoges vale el doble",
+            Inventario.NombreRunaDuplicar, inv.TieneRuna(Inventario.NombreRunaDuplicar));
     }
 
     private void CrearFila(int indice, float y, string texto, string clave, bool disponible)

@@ -14,12 +14,12 @@ public static class TablaHabilidades
     /// <summary>Nivel máximo de toda habilidad.</summary>
     public const int NivelMaximo = 5;
 
-    private static readonly float[] recarga = { 15f, 13.5f, 12f, 10.5f, 8.5f };
+    private static readonly float[] recarga = { 1.5f, 1.35f, 1.2f, 1.05f, 0.85f };
     private static readonly float[] duracionTiempo = { 2.5f, 3f, 3.5f, 4f, 5f };
     private static readonly float[] duracionEscudo = { 3f, 3.5f, 4.5f, 5.5f, 7f };
     private static readonly int[] golpesResistidos = { 1, 1, 2, 2, 3 };
     private static readonly float[] invulnerabilidadTrasGolpe = { 0.5f, 1f, 0.5f, 1.5f, 0.5f };
-    private static readonly int[] precioDeNivel = { 0, 250, 600, 1300, 2500 };
+    private static readonly int[] precioDeNivel = { 0, 25, 60, 130, 250 };
 
     private static int Indice(int nivel)
     {

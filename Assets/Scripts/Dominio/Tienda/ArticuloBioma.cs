@@ -21,6 +21,7 @@ public class ArticuloBioma : ArticuloTienda
         return jugador.Inventario.TieneBioma(Bioma.Tipo);
     }
 
+    /// <summary>Efecto de la compra de este artículo.</summary>
     protected override void Aplicar(EstadoJugador jugador)
     {
         jugador.Inventario.DesbloquearBioma(Bioma.Tipo);

@@ -63,7 +63,7 @@ public class TiendaPanelUI
         for (int i = 0; i < catalogo.Count; i++)
         {
             ArticuloTienda articulo = catalogo[i];
-            float y = 250f - i * 80f;
+            float y = 250f - i * 72f;
 
             TextMeshProUGUI descripcion = UiRuntime.CrearTexto(panel, "Fila" + i,
                 articulo.Nombre + "  -  " + articulo.Detalle(jugador), 28f,

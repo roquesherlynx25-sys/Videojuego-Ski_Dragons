@@ -22,7 +22,7 @@ public class AtajosPrueba : MonoBehaviour
             Debug.Log("[Atajo] " + jugador);
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha3))
+        if (Input.GetKeyDown(KeyCode.Alpha3)) // +500 monedas
         {
             jugador.AgregarMonedas(500);
             Persistencia.Guardar(jugador);

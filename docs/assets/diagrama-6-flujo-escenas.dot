@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#FFFFFF"]; edge [fontname="DejaVu Sans",fontsize=10]; nodesep=0.35; ranksep=0.5; 
+Login [fillcolor="#FDEBD0"]; MenuPrincipal [fillcolor="#D6EAF8"]; Juego [fillcolor="#D5F5E3"]; Salir [shape=doublecircle,fillcolor="#F5B7B1"];
+Login -> MenuPrincipal [label="usuario y clave correctos\n(abre la sesión)"];
+MenuPrincipal -> Juego [label="Iniciar"]; Juego -> MenuPrincipal [label="tecla M\n(al terminar la partida)"];
+MenuPrincipal -> Salir [label="Salir (cierra la sesión\ny escribe la bitácora)"];
+Juego -> Salir [label="cerrar la ventana"];
+ }

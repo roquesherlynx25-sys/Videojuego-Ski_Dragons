@@ -3,7 +3,7 @@ public class Marino : Bioma
 {
     public override TipoBioma Tipo => TipoBioma.Marino;
     public override string Nombre => "Marino";
-    public override int PrecioDesbloqueo => 50000;
+    public override int PrecioDesbloqueo => 5000;
     public override ColorRgb ColorFondo => new ColorRgb(0.05f, 0.25f, 0.50f);
     public override float MultiplicadorVelocidad => 1.75f;
     public override float FactorVelocidadEnemigo => 2.4f;

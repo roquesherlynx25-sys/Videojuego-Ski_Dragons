@@ -3,7 +3,7 @@ public class Montanas : Bioma
 {
     public override TipoBioma Tipo => TipoBioma.Montanas;
     public override string Nombre => "Montañas";
-    public override int PrecioDesbloqueo => 250;
+    public override int PrecioDesbloqueo => 25;
     public override ColorRgb ColorFondo => new ColorRgb(0.45f, 0.50f, 0.65f);
     public override float MultiplicadorVelocidad => 1.2f;
     public override float FactorVelocidadEnemigo => 1.44f;

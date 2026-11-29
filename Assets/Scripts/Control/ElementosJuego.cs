@@ -30,8 +30,10 @@ public static class ElementosJuego
         GameObject objeto = new GameObject("Oveja");
         objeto.transform.position = posicion;
 
-        ArteJuego.AplicarVisual(objeto, "oveja", new Color(0.95f, 0.95f, 0.9f), FormaPlaceholder.Circulo, 1f);
-        objeto.GetComponent<SpriteRenderer>().sortingOrder = 2;
+        Vector2 tamano = ArteJuego.AplicarVisual(objeto, "oveja", new Color(0.95f, 0.95f, 0.9f), FormaPlaceholder.Circulo, 1f);
+
+        // Con collider de tipo trigger, el Jinete puede tocarla (bomba de monedas).
+        PrepararTrigger(objeto, tamano, 2);
 
         OvejaEnJuego comportamiento = objeto.AddComponent<OvejaEnJuego>();
         comportamiento.Inicializar(new Oveja(recompensa));

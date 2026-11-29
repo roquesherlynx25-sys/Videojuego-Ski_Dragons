@@ -3,7 +3,8 @@ using UnityEngine;
 /// <summary>
 /// Una oveja que avanza con el mundo. Si el jugador lleva un dragón, la
 /// quema automáticamente: apunta su llama durante unos segundos y la oveja
-/// explota como palomita dando monedas. El Jinete no puede quemarla.
+/// explota como palomita dando monedas. El Jinete no tiene llama: si toca
+/// la oveja, explota al instante como «bomba de monedas» y da la mitad.
 /// </summary>
 public class OvejaEnJuego : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class OvejaEnJuego : MonoBehaviour
     private DragonController dragon;
     private Transform llama;
     private bool quemando;
+    private bool explotada;
     private float tiempoQuemando;
 
     /// <summary>Lo llama la fábrica al crear la oveja.</summary>
@@ -57,9 +59,18 @@ public class OvejaEnJuego : MonoBehaviour
 
             if (tiempoQuemando >= SegundosDeQuema)
             {
-                Explotar();
+                Explotar(dragon.Personaje);
             }
         }
+    }
+
+    /// <summary>Con el Jinete (sin llama), tocar la oveja la hace explotar como bomba de monedas.</summary>
+    private void OnTriggerEnter2D(Collider2D otro)
+    {
+        DragonController tocado = otro.GetComponent<DragonController>();
+        if (tocado == null || Oveja.PuedeQuemarla(tocado.Personaje)) return;
+
+        Explotar(tocado.Personaje);
     }
 
     private void CrearLlama()
@@ -86,11 +97,16 @@ public class OvejaEnJuego : MonoBehaviour
         llama.localScale = new Vector3(direccion.magnitude, 0.18f, 1f);
     }
 
-    private void Explotar()
+    private void Explotar(Personaje personaje)
     {
+        if (explotada) return;
+        explotada = true;
+
         PalomitasEfecto.Crear(transform.position);
-        GameManager.Instancia.RecogerObjeto(oveja);
-        GameManager.Instancia.NotificarMensaje("¡La oveja explotó! +" + oveja.Recompensa + " monedas");
+        int ganadas = GameManager.Instancia.ExplotarOveja(oveja, personaje);
+
+        string aviso = Oveja.PuedeQuemarla(personaje) ? "¡La oveja explotó!" : "¡Bomba de monedas!";
+        GameManager.Instancia.NotificarMensaje(aviso + " +" + ganadas + " monedas");
         Destroy(gameObject);
     }
 
