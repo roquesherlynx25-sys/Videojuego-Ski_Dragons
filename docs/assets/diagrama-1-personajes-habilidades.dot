@@ -1,0 +1,29 @@
+digraph G {
+rankdir=TB;
+labelloc=t;label="Personajes y habilidades";
+fontname="DejaVu Sans";fontsize=22;
+node [shape=box,style="filled",fontname="DejaVu Sans",fontsize=11,margin="0.12,0.06"];
+edge [fontname="DejaVu Sans",fontsize=9];
+nodesep=0.25;ranksep=0.55;
+"Dragon" [label="«abstract»\nDragon",fillcolor="#D6EAF8"];
+"DragonAndary" [label="DragonAndary",fillcolor="#FFFFFF"];
+"DragonGorgon" [label="DragonGorgon",fillcolor="#FFFFFF"];
+"Jinete" [label="Jinete",fillcolor="#FFFFFF"];
+"Personaje" [label="«abstract»\nPersonaje",fillcolor="#D6EAF8"];
+"Habilidad" [label="«abstract»\nHabilidad",fillcolor="#D6EAF8"];
+"HabilidadDureza" [label="HabilidadDureza",fillcolor="#FFFFFF"];
+"HabilidadTiempo" [label="HabilidadTiempo",fillcolor="#FFFFFF"];
+"IHabilidad" [label="«interface»\nIHabilidad",fillcolor="#E8DAEF"];
+"TablaHabilidades" [label="«static»\nTablaHabilidades",fillcolor="#EAEDED"];
+"Dragon" -> "Personaje" [arrowhead=empty,style=solid];
+"DragonAndary" -> "Dragon" [arrowhead=empty,style=solid];
+"DragonGorgon" -> "Dragon" [arrowhead=empty,style=solid];
+"Jinete" -> "Personaje" [arrowhead=empty,style=solid];
+"Habilidad" -> "IHabilidad" [arrowhead=empty,style=dashed];
+"HabilidadDureza" -> "Habilidad" [arrowhead=empty,style=solid];
+"HabilidadTiempo" -> "Habilidad" [arrowhead=empty,style=solid];
+"Dragon" -> "Habilidad" [dir=both,arrowtail=diamond,arrowhead=vee,label="Habilidad",color="#555555",fontcolor="#555555"];
+"DragonAndary" -> "HabilidadTiempo" [dir=both,arrowtail=diamond,arrowhead=vee,label="Tiempo",color="#555555",fontcolor="#555555"];
+"DragonGorgon" -> "HabilidadDureza" [dir=both,arrowtail=diamond,arrowhead=vee,label="Dureza",color="#555555",fontcolor="#555555"];
+"Habilidad" -> "TablaHabilidades" [arrowhead=vee,label="usa",color="#555555",fontcolor="#555555"];
+}

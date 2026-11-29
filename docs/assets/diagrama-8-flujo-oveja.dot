@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#FFFFFF"]; edge [fontname="DejaVu Sans",fontsize=10]; nodesep=0.35; ranksep=0.5; 
+s [label="Aparece una oveja\n(Infinito y Biomas)",fillcolor="#D6EAF8"]; q [label="¿Personaje es Dragón?",shape=diamond,fillcolor="#FCF3CF"];
+d1 [label="El dragón apunta su llama\n(~2 s al alcance)",fillcolor="#FDEBD0"]; d2 [label="Explota como palomita\n+ recompensa del bioma",fillcolor="#D5F5E3"];
+j1 [label="El Jinete toca la oveja",fillcolor="#FDEBD0"]; j2 [label="Bomba de monedas\n+ mitad de la recompensa",fillcolor="#D5F5E3"];
+s -> q; q -> d1 [label="Sí"]; d1 -> d2; q -> j1 [label="No (Jinete)"]; j1 -> j2;
+ }

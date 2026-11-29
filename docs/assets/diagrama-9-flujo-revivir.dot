@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#FFFFFF"]; edge [fontname="DejaVu Sans",fontsize=10]; nodesep=0.35; ranksep=0.5; 
+m [label="Choque o sale de pantalla",fillcolor="#F5B7B1"]; f [label="¿Fragmentos de Ángel?",shape=diamond,fillcolor="#FCF3CF"];
+r [label="Consumir 3 fragmentos\nReaparecer al centro\ncon 2 s de protección",fillcolor="#D5F5E3"]; p [label="Mostrar pregunta de POO",fillcolor="#FDEBD0"]; ok [label="¿Respuesta correcta?",shape=diamond,fillcolor="#FCF3CF"]; g [label="Game Over",fillcolor="#F5B7B1"];
+m -> f; f -> r [label="3"]; f -> p [label="2"]; f -> g [label="0 o 1"]; p -> ok; ok -> r [label="Sí (completa el 3.º)"]; ok -> g [label="No"];
+ }

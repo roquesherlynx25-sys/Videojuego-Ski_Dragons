@@ -124,6 +124,11 @@ public class EstadoJugador
             Equipar(new RunaImanCodicia());
         }
 
+        if (Inventario.TieneRuna(Inventario.NombreRunaDuplicar) && Inventario.EstaEquipada(Inventario.NombreRunaDuplicar))
+        {
+            Equipar(new RunaDuplicarMonedas());
+        }
+
         if (Inventario.EstaEquipada(Inventario.NombreAngel) && Inventario.UsarAngel())
         {
             fragmentosAngel = 1;

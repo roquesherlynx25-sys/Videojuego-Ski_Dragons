@@ -1,6 +1,5 @@
-#include <stdio.h>
-
-int main(){
-	printf("Hello Wordl! \n");
-	return 0;
-}
+Usuario: jinete | Entrada: 14/11/2026 16:02:10 | Salida: 14/11/2026 16:20:45 | Permanencia: 00:18:35
+Usuario: jinete | Entrada: 15/11/2026 11:30:00 | Salida: 15/11/2026 12:41:12 | Permanencia: 01:11:12
+Usuario: jinete | Entrada: 18/11/2026 18:05:33 | Salida: 18/11/2026 18:47:03 | Permanencia: 00:41:30
+Usuario: jinete | Entrada: 21/11/2026 10:15:00 | Salida: 21/11/2026 11:52:48 | Permanencia: 01:37:48
+Usuario: jinete | Entrada: 24/11/2026 20:00:05 | Salida: 24/11/2026 21:10:09 | Permanencia: 01:10:04

@@ -1,0 +1,9 @@
+digraph G { rankdir=TB; node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#FFFFFF"]; edge [fontname="DejaVu Sans",fontsize=10]; nodesep=0.35; ranksep=0.5; 
+node [shape=box,style="filled"];
+subgraph cluster_p { label="Presentación (UI)"; style="rounded"; p [label="LoginUI · MenuUI · HUD · PreguntaUI\nTiendaPanelUI · EquipablesPanelUI · BiomasPanelUI",fillcolor="#D6EAF8"]; }
+subgraph cluster_c { label="Control (MonoBehaviours)"; style="rounded"; c [label="GameManager · SessionManager · DragonController\nObstacleSpawner · ElementosJuego · EnemigoEnJuego · OvejaEnJuego\nMonedaRecogible · ZonaPunto · FondoNivel · ArteJuego · UiRuntime",fillcolor="#D5F5E3"]; }
+subgraph cluster_d { label="Dominio (C# puro, sin Unity)"; style="rounded"; d [label="Personajes · Habilidades · Objetos · Enemigos · Biomas\nNiveles · Modos · Tienda · EstadoJugador · Inventario",fillcolor="#FDEBD0"]; }
+subgraph cluster_x { label="Datos"; style="rounded"; x [label="Persistencia (PlayerPrefs) · SesionJuego · SesionUsuario\nBitacora (.txt) · BancoPreguntas · PreguntaPOO",fillcolor="#FCF3CF"]; }
+u [label="Unity 6.3 LTS (2D, URP)  ·  TextMeshPro  ·  uGUI",fillcolor="#EAEDED"];
+p -> c [label="llama / escucha eventos"]; c -> d [label="usa"]; c -> x [label="guarda y lee"]; x -> d [label="usa"]; p -> d [label="lee"]; c -> u [style=dashed]; p -> u [style=dashed];
+ }

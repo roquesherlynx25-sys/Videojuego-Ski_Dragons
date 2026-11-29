@@ -3,7 +3,7 @@ public class Desierto : Bioma
 {
     public override TipoBioma Tipo => TipoBioma.Desierto;
     public override string Nombre => "Desierto";
-    public override int PrecioDesbloqueo => 5000;
+    public override int PrecioDesbloqueo => 500;
     public override ColorRgb ColorFondo => new ColorRgb(0.78f, 0.55f, 0.30f);
     public override float MultiplicadorVelocidad => 1.6f;
     public override float FactorVelocidadEnemigo => 2.1f;

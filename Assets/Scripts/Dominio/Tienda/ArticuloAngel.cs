@@ -5,7 +5,7 @@
 public class ArticuloAngel : ArticuloTienda
 {
     /// <summary>Precio en monedas.</summary>
-    public const int PrecioAngel = 200;
+    public const int PrecioAngel = 20;
 
     public override string Nombre => "Ángel";
     public override string Descripcion => "Empiezas la partida con 1 de 3 fragmentos (máximo 1 por partida).";
@@ -22,6 +22,7 @@ public class ArticuloAngel : ArticuloTienda
         return Descripcion + " Tienes " + jugador.Inventario.AngelesConsumibles + ".";
     }
 
+    /// <summary>Efecto de la compra de este artículo.</summary>
     protected override void Aplicar(EstadoJugador jugador)
     {
         jugador.Inventario.AgregarAngel();

@@ -1,0 +1,33 @@
+digraph G {
+rankdir=TB;
+labelloc=t;label="Modos de juego y niveles";
+fontname="DejaVu Sans";fontsize=22;
+node [shape=box,style="filled",fontname="DejaVu Sans",fontsize=11,margin="0.12,0.06"];
+edge [fontname="DejaVu Sans",fontsize=9];
+nodesep=0.25;ranksep=0.55;
+"ModoBiomas" [label="ModoBiomas",fillcolor="#FFFFFF"];
+"ModoInfinito" [label="ModoInfinito",fillcolor="#FFFFFF"];
+"ModoJuego" [label="«abstract»\nModoJuego",fillcolor="#D6EAF8"];
+"ModoNiveles" [label="ModoNiveles",fillcolor="#FFFFFF"];
+"ColorRgb" [label="«struct»\nColorRgb",fillcolor="#FFFFFF"];
+"Estratosfera" [label="Estratosfera",fillcolor="#FFFFFF"];
+"Exosfera" [label="Exosfera",fillcolor="#FFFFFF"];
+"Galaxia" [label="Galaxia",fillcolor="#FFFFFF"];
+"Mesosfera" [label="Mesosfera",fillcolor="#FFFFFF"];
+"Nivel" [label="«abstract»\nNivel",fillcolor="#D6EAF8"];
+"Termosfera" [label="Termosfera",fillcolor="#FFFFFF"];
+"Tierra" [label="Tierra",fillcolor="#FFFFFF"];
+"Troposfera" [label="Troposfera",fillcolor="#FFFFFF"];
+"TipoModo" [label="«enumeration»\nTipoModo",fillcolor="#FDEBD0"];
+"ModoBiomas" -> "ModoJuego" [arrowhead=empty,style=solid];
+"ModoInfinito" -> "ModoJuego" [arrowhead=empty,style=solid];
+"ModoNiveles" -> "ModoJuego" [arrowhead=empty,style=solid];
+"Estratosfera" -> "Nivel" [arrowhead=empty,style=solid];
+"Exosfera" -> "Nivel" [arrowhead=empty,style=solid];
+"Galaxia" -> "Nivel" [arrowhead=empty,style=solid];
+"Mesosfera" -> "Nivel" [arrowhead=empty,style=solid];
+"Termosfera" -> "Nivel" [arrowhead=empty,style=solid];
+"Tierra" -> "Nivel" [arrowhead=empty,style=solid];
+"Troposfera" -> "Nivel" [arrowhead=empty,style=solid];
+"ModoNiveles" -> "Nivel" [dir=both,arrowtail=diamond,arrowhead=vee,label="NivelActual",color="#555555",fontcolor="#555555"];
+}

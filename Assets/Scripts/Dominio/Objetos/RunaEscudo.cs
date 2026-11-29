@@ -6,7 +6,7 @@
 public class RunaEscudo : Runa
 {
     /// <summary>Precio en la tienda.</summary>
-    public const int PrecioBase = 450;
+    public const int PrecioBase = 45;
 
     /// <summary>Escudo que activa la runa.</summary>
     public HabilidadDureza Escudo { get; }

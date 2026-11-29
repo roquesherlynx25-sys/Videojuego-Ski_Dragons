@@ -1,7 +1,10 @@
+using System;
+
 /// <summary>
 /// Oveja: aparece en los biomas (y en el modo Infinito). Si el jugador
 /// lleva un dragón, la quema y tras unos segundos explota como palomita
-/// y da monedas; el Jinete no puede quemarla.
+/// y da monedas. El Jinete no tiene llama: para él la oveja es una «bomba
+/// de monedas» que explota al tocarla y da la mitad de monedas.
 /// </summary>
 public class Oveja : ObjetoJuego
 {
@@ -23,6 +26,28 @@ public class Oveja : ObjetoJuego
     public static bool PuedeQuemarla(Personaje personaje)
     {
         return personaje is Dragon;
+    }
+
+    /// <summary>
+    /// Monedas que da según quién la hace explotar: la recompensa completa
+    /// con un dragón (quemándola) y la mitad con el Jinete (bomba de monedas).
+    /// </summary>
+    public int RecompensaPara(Personaje personaje)
+    {
+        return PuedeQuemarla(personaje) ? Recompensa : Math.Max(1, Recompensa / 2);
+    }
+
+    /// <summary>
+    /// La oveja explota y suma monedas al jugador (con el multiplicador de
+    /// monedas activo). Devuelve cuántas monedas ganó de verdad.
+    /// </summary>
+    public int Explotar(EstadoJugador jugador, Personaje personaje)
+    {
+        if (jugador == null) throw new ArgumentNullException(nameof(jugador));
+
+        int antes = jugador.Monedas;
+        jugador.AgregarMonedas(RecompensaPara(personaje));
+        return jugador.Monedas - antes;
     }
 
     /// <summary>Al explotar la oveja suma su recompensa al jugador.</summary>

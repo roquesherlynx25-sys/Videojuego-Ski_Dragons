@@ -3,7 +3,7 @@ public class Selva : Bioma
 {
     public override TipoBioma Tipo => TipoBioma.Selva;
     public override string Nombre => "Selva";
-    public override int PrecioDesbloqueo => 2500;
+    public override int PrecioDesbloqueo => 250;
     public override ColorRgb ColorFondo => new ColorRgb(0.10f, 0.38f, 0.22f);
     public override float MultiplicadorVelocidad => 1.55f;
     public override float FactorVelocidadEnemigo => 2.0f;

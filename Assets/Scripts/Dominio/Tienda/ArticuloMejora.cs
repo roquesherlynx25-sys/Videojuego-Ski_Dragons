@@ -55,6 +55,7 @@ public class ArticuloMejora : ArticuloTienda
         return "Nivel " + nivel + " a " + (nivel + 1);
     }
 
+    /// <summary>Efecto de la compra de este artículo.</summary>
     protected override void Aplicar(EstadoJugador jugador)
     {
         jugador.Inventario.SubirNivelHabilidad(claveHabilidad);
