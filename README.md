@@ -59,7 +59,7 @@ docs/             documentación 00–14, catálogo de clases, diagramas, boceto
 | Unity / UI | Barragán Pinacho Ariadna |
 | Docs / QA | Montaño Pérez Juan Antonio |
 
-Profesora: Dra. Georgina Eslava García.
+Facultad de Estudios Superiores Acatlán, UNAM · Grupo 1301 · Profesora: Dra. Georgina Eslava García.
 
 ## Créditos del arte
 Solo se acredita lo que se use en la versión final (ver [`docs/12-anexos-creditos.md`](docs/12-anexos-creditos.md) para los pendientes de licencia).
